@@ -544,25 +544,14 @@
       <script>
         (function () {
           var tel = '529618144712';
-          var campos = ['nombre', 'estilo', 'tam', 'tela', 'inst', 'precio', 'notas'];
+          var campos = ['nombre', 'estilo', 'tam', 'tela', 'inst', 'notas'];
           var enlace = document.getElementById('o-enviar');
-          var campoPrecio = document.getElementById('o-precio');
           function valor(c) { var e = document.getElementById('o-' + c); return (e.value || '').trim() || 'sin indicar'; }
           function armar() {
-            var precio = campoPrecio.value.trim();
-            var importe = Number(precio);
-            var precioValido = !precio || (Number.isFinite(importe) && importe >= 0);
-            campoPrecio.setCustomValidity(precioValido ? '' : 'Ingresa una cotización válida de cero o más.');
-            var precioTexto = precioValido && precio
-              ? '$' + importe.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MXN'
-              : precio ? 'Precio no válido' : 'Pendiente de cotización';
-            var t = 'Hola, quiero pedir una cabecera.\nNombre: ' + valor('nombre') + '\nEstilo: ' + valor('estilo') + '\nTamaño de cama: ' + valor('tam') + '\nTela y color: ' + valor('tela') + '\nInstalación: ' + valor('inst') + '\nPrecio cotizado: ' + precioTexto + '\nNotas: ' + valor('notas');
+            var t = 'Hola, quiero pedir una cabecera.\nNombre: ' + valor('nombre') + '\nEstilo: ' + valor('estilo') + '\nTamaño de cama: ' + valor('tam') + '\nTela y color: ' + valor('tela') + '\nInstalación: ' + valor('inst') + '\nPrecio cotizado: Pendiente de cotización\nNotas: ' + valor('notas');
             enlace.href = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(t);
           }
           campos.forEach(function (c) { var e = document.getElementById('o-' + c); e.addEventListener('input', armar); e.addEventListener('change', armar); });
-          enlace.addEventListener('click', function (event) {
-            if (!campoPrecio.reportValidity()) event.preventDefault();
-          });
           armar();
         })();
       </script>
