@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Camas y Colchones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #eef1ee;
+      --surface: #ffffff;
+      --ink: #1b2733;
+      --muted: #55636e;
+      --velvet: #2f5d62;
+      --velvet-deep: #234a4f;
+      --brass: #a8803a;
+      --line: #d3dad5;
+      --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+      --body: "Newsreader", Georgia, "Times New Roman", serif;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #141c22;
+        --surface: #1d2830;
+        --ink: #e8ede9;
+        --muted: #9fb0b7;
+        --line: #2d3b44;
+        --velvet: #3c7479;
+        --velvet-deep: #2f5d62;
+        --brass: #c9a35a;
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #141c22;
+      --surface: #1d2830;
+      --ink: #e8ede9;
+      --muted: #9fb0b7;
+      --line: #2d3b44;
+      --velvet: #3c7479;
+      --velvet-deep: #2f5d62;
+      --brass: #c9a35a;
+      color-scheme: dark;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 1.15rem;
+      line-height: 1.65
+    }
+
+    a {
+      color: inherit
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--brass);
+      outline-offset: 3px
+    }
+
+    .wrap {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: 0 1.25rem
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--display);
+      line-height: 1.08;
+      margin: 0;
+      letter-spacing: -.01em
+    }
+
+    header.top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 0
+    }
+
+    .brand {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-decoration: none
+    }
+
+    nav a {
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: .98rem;
+      text-decoration: none;
+      margin-left: 1.4rem;
+      color: var(--muted)
+    }
+
+    nav a:hover {
+      color: var(--ink)
+    }
+
+    /* inicio */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 2.5rem 0 4.5rem
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6.4vw, 4.6rem);
+      font-weight: 700
+    }
+
+    .hero p {
+      max-width: 30rem;
+      color: var(--muted);
+      margin: 1.3rem 0 1.8rem
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.02rem;
+      text-decoration: none;
+      padding: .9rem 1.5rem;
+      border-radius: .4rem;
+      background: var(--velvet);
+      color: #fff;
+      border: 2px solid var(--velvet)
+    }
+
+    .btn:hover {
+      background: var(--velvet-deep);
+      border-color: var(--velvet-deep)
+    }
+
+    .btn.alt {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--ink);
+      margin-left: .6rem
+    }
+
+    .btn.alt:hover {
+      background: var(--ink);
+      color: var(--bg)
+    }
+
+    /* fotos */
+    .photo {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+      background: var(--line)
+    }
+
+    .bed-photo {
+      aspect-ratio: 5/4;
+      max-width: 34rem;
+      margin-left: auto;
+      border-radius: 1rem
+    }
+
+    .style .photo,
+    .mat .photo {
+      height: 11rem;
+      border-radius: .9rem;
+      margin-bottom: .9rem
+    }
+
+    section {
+      padding: 4rem 0;
+      border-top: 1px solid var(--line)
+    }
+
+    section h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: .8rem
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 36rem;
+      margin: 0 0 2.2rem
+    }
+
+    /* cabeceras y colchones */
+    .styles,
+    .mats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      gap: 1.6rem
+    }
+
+    .style h3,
+    .mat h3 {
+      font-size: 1.25rem;
+      margin-bottom: .2rem
+    }
+
+    .style p,
+    .mat p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem
+    }
+
+    .sizes {
+      margin: 2rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem
+    }
+
+    .sizes li {
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: .98rem;
+      padding: .4rem .9rem;
+      border: 1px solid var(--line);
+      border-radius: 2rem;
+      background: var(--surface)
+    }
+
+    /* proceso */
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: 2rem;
+      counter-reset: s
+    }
+
+    .steps li {
+      counter-increment: s;
+      padding-top: 1rem;
+      border-top: 3px solid var(--brass)
+    }
+
+    .steps li::before {
+      content: counter(s);
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 2.2rem;
+      color: var(--brass);
+      display: block;
+      line-height: 1
+    }
+
+    .steps h3 {
+      font-size: 1.25rem;
+      margin: .5rem 0 .3rem
+    }
+
+    .steps p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem
+    }
+
+    /* pedido */
+    .order {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      gap: 1.2rem 1.4rem;
+      max-width: 44rem
+    }
+
+    .order label {
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: .98rem
+    }
+
+    .order .full {
+      grid-column: 1/-1
+    }
+
+    .order .hint {
+      color: var(--muted);
+      font-family: var(--body);
+      font-size: .88rem;
+      font-weight: 400
+    }
+
+    .order input,
+    .order select,
+    .order textarea {
+      font-family: var(--body);
+      font-size: 1.05rem;
+      padding: .7rem .8rem;
+      border: 1px solid var(--line);
+      border-radius: .4rem;
+      background: var(--surface);
+      color: var(--ink);
+      width: 100%
+    }
+
+    .order textarea {
+      min-height: 5.5rem;
+      resize: vertical
+    }
+
+    .order .btn {
+      justify-self: start;
+      grid-column: 1/-1
+    }
+
+    /* contacto */
+    .contact {
+      background: var(--velvet-deep);
+      color: #fff;
+      border-radius: 1.2rem;
+      padding: 3rem 2rem;
+      margin: 1rem 0 3rem;
+      border: 0
+    }
+
+    .contact h2 {
+      color: #fff
+    }
+
+    .contact p {
+      color: #d6e4e5;
+      max-width: 34rem;
+      margin: 0 0 1.6rem
+    }
+
+    .contact .btn {
+      background: #fff;
+      color: var(--velvet-deep);
+      border-color: #fff
+    }
+
+    .contact .btn:hover {
+      background: var(--brass);
+      border-color: var(--brass);
+      color: #fff
+    }
+
+    .contact .btn.alt {
+      background: transparent;
+      color: #fff;
+      border-color: #fff
+    }
+
+    .contact .btn.alt:hover {
+      background: #fff;
+      color: var(--velvet-deep)
+    }
+
+    footer {
+      padding: 1.5rem 0 3rem;
+      color: var(--muted);
+      font-size: .95rem
+    }
+
+    @media (max-width:48rem) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding-top: 1rem
+      }
+
+      .bed-photo {
+        margin: 0 auto
+      }
+
+      nav a {
+        margin-left: 1rem
+      }
+
+      .btn.alt {
+        margin: .7rem 0 0
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#inicio">Camas y Colchones</a>
+      <nav aria-label="Principal"><a href="#colchones">Colchones</a><a href="#estilos">Cabeceras</a><a
+          href="#proceso">Proceso</a><a href="#pedido">Pedido</a><a href="#contacto">Contacto</a></nav>
+    </header>
+
+    <main id="inicio">
+      <div class="hero">
+        <div>
+          <h1>Camas y colchones para tu descanso placentero.</h1>
+          <p>Elige tu colchón por firmeza y tamaño, y completa tu recámara con una cabecera hecha a tu medida, en la
+            tela y el acabado que prefieras.</p>
+          <a class="btn" href="#pedido">Pide tu cotización</a><a class="btn alt" href="#colchones">Ver colchones</a>
+        </div>
+        <img class="photo bed-photo" src="https://elektra.vtexassets.com/arquivos/ids/19633812/18001221-d1.jpg?v=638981417310670000" alt="Recámara con cabecera y colchón">
+      </div>
+
+      <section id="colchones">
+        <h2>Colchones para cada manera de dormir</h2>
+        <p class="lead">Elige la firmeza y el tamaño. Te ayudamos a escoger según como duermes.</p>
+        <div class="mats">
+          <article class="mat"><img class="photo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6tZ1LNWoA4THQyZsxROBYqwKsRSvvVwm4D9kiRlerRw&s" alt="Colchón suave">
+            <h3>Suave</h3>
+            <p>Se adapta al cuerpo. Buena opción si duermes de lado.</p>
+          </article>
+          <article class="mat"><img class="photo" src="https://www.shutterstock.com/image-illustration/mattresses-isolated-on-white-background-260nw-490853650.jpg" alt="Colchón medio">
+            <h3>Medio</h3>
+            <p>El punto intermedio, cómodo para la mayoría de las personas.</p>
+          </article>
+          <article class="mat"><img class="photo" src="https://m.media-amazon.com/images/I/31oMf+Jb5bL._SL500_.jpg" alt="Colchón firme">
+            <h3>Firme</h3>
+            <p>Más soporte para quien duerme boca arriba o boca abajo.</p>
+          </article>
+        </div>
+        <ul class="sizes" aria-label="Tamaños disponibles">
+          <li>Individual</li>
+          <li>Matrimonial</li>
+          <li>Queen</li>
+          <li>King</li>
+        </ul>
+      </section>
+
+      <section id="estilos">
+        <h2>Cabeceras a medida</h2>
+        <p class="lead">Cada cabecera se adapta al ancho de tu cama y a la altura de tu pared. Si tienes otra idea,
+          también la hacemos.</p>
+        <div class="styles">
+          <article class="style"><img class="photo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpfzFtDH_kj_-4dvyxQr8XrcfzvSU_CSP3zXsU-7Szhw&s=10" alt="Cabecera capitonada">
+            <h3>Capitonada</h3>
+            <p>Botones y pliegues en rombo. Un clásico con mucha presencia.</p>
+          </article>
+          <article class="style"><img class="photo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXbVdxYj4g5ZXZ8HbYjySr7nwS4OytWJaDlqf6AyZaCA&s" alt="Cabecera lisa curva">
+            <h3>Lisa curva</h3>
+            <p>Superficie limpia y silueta redondeada, en terciopelo o lino.</p>
+          </article>
+          <article class="style"><img class="photo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKY7oY-OZ808HNAMy-6XO6_4YysQVrB3ElQU7Lk3MJVA&s=10"
+              alt="Cabecera de canal vertical">
+            <h3>Canal vertical</h3>
+            <p>Líneas verticales que alargan la pared y dan orden.</p>
+          </article>
+          <article class="style"><img class="photo" src="https://http2.mlstatic.com/D_NQ_NP_847852-MLM118585087199_102026-O.webp" alt="Cabecera de cuadros">
+            <h3>De cuadros</h3>
+            <p>Paneles acolchados en cuadros. Un look moderno y ordenado.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="proceso">
+        <h2>Cómo pedir tu cabecera</h2>
+        <p class="lead">Sin sorpresas: sabes el precio y la fecha antes de empezar.</p>
+        <ol class="steps">
+          <li>
+            <h3>Medimos y cotizas</h3>
+            <p>Nos cuentas el tamaño de tu cama y el estilo que te gusta. Te enviamos una cotización por escrito.</p>
+          </li>
+          <li>
+            <h3>Eliges la tela</h3>
+            <p>Revisas muestras de telas y colores, y confirmas el diseño final.</p>
+          </li>
+          <li>
+            <h3>Fabricamos</h3>
+            <p>Construimos la estructura y la tapizamos en nuestro taller.</p>
+          </li>
+          <li>
+            <h3>Instalamos</h3>
+            <p>Llevamos la cabecera a tu casa y la dejamos fija en la pared o en la cama.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="pedido">
+        <h2>Haz tu pedido de cabecera</h2>
+        <p class="lead">Llena los datos y se abrirá WhatsApp con tu pedido ya escrito, listo para enviar. Te respondemos
+          con la cotización.</p>
+        <div class="order">
+          <label>Tu nombre<input id="o-nombre" autocomplete="name"></label>
+          <label>Estilo de cabecera<select id="o-estilo">
+              <option>Capitonada</option>
+              <option>Lisa curva</option>
+              <option>Canal vertical</option>
+              <option>De cuadros</option>
+              <option>Otro (lo explico en las notas)</option>
+            </select></label>
+          <label>Tamaño de la cama<select id="o-tam">
+              <option>Individual</option>
+              <option>Matrimonial</option>
+              <option>Queen</option>
+              <option>King</option>
+            </select></label>
+          <label>Tela y color<input id="o-tela" placeholder="Ej. terciopelo gris"></label>
+          <label>¿Con instalación?<select id="o-inst">
+              <option>Sí</option>
+              <option>No</option>
+            </select></label>
+         
+          <label class="full">Notas<textarea id="o-notas"
+              placeholder="Altura de la pared, fecha que necesitas, otras ideas"></textarea></label>
+          <a class="btn" id="o-enviar" href="#pedido" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+        </div>
+      </section>
+      <script>
+        (function () {
+          var tel = '529618144712';
+          var campos = ['nombre', 'estilo', 'tam', 'tela', 'inst', 'notas'];
+          var enlace = document.getElementById('o-enviar');
+          function valor(c) { var e = document.getElementById('o-' + c); return (e.value || '').trim() || 'sin indicar'; }
+          function armar() {
+            var t = 'Hola, quiero pedir una cabecera.\nNombre: ' + valor('nombre') + '\nEstilo: ' + valor('estilo') + '\nTamaño de cama: ' + valor('tam') + '\nTela y color: ' + valor('tela') + '\nInstalación: ' + valor('inst') + '\nPrecio cotizado: Pendiente de cotización\nNotas: ' + valor('notas');
+            enlace.href = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(t);
+          }
+          campos.forEach(function (c) { var e = document.getElementById('o-' + c); e.addEventListener('input', armar); e.addEventListener('change', armar); });
+          armar();
+        })();
+      </script>
+
+      <section id="contacto" class="contact">
+        <h2>Cuéntanos de tu cama</h2>
+        <p>Dinos qué buscas (cama, colchón, cabecera o todo junto) y el tamaño. Respondemos con una cotización.</p>
+        <a class="btn" href="https://wa.me/9618144712">Escribir por WhatsApp</a><a class="btn alt"
+          href="tel:9618144712">Llamar al 9618144712</a>
+      </section>
+    </main>
+
+    <footer>© Camas y Colchones. Todos los derechos reservados.</footer>
+  </div>
+</body>
+
+</html>
